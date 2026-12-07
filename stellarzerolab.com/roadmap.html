@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>StellarZeroLab | Roadmap</title>
-  <meta name="description" content="The NeuroChain roadmap: shipped deterministic guardrails, private-policy ZK verification, agent interfaces, and the path to a production hosted service." />
+  <meta name="description" content="The NeuroChain roadmap covers deterministic guardrails, private-policy ZK, agent interfaces, and a planned post-quantum migration." />
   <link rel="canonical" href="https://stellarzerolab.com/roadmap">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -15,13 +15,13 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <meta property="og:title" content="StellarZeroLab | Roadmap">
-  <meta property="og:description" content="What NeuroChain has shipped, what is being stabilized now, and what must be proven before production.">
+  <meta property="og:description" content="What NeuroChain has shipped and how it plans to validate a post-quantum migration for one Stellar workflow.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://stellarzerolab.com/roadmap">
   <meta property="og:image" content="https://stellarzerolab.com/og-cover.png?v=20260812">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="StellarZeroLab | Roadmap">
-  <meta name="twitter:description" content="Deterministic guardrails, private-policy ZK, agent interfaces, and a guarded path to production.">
+  <meta name="twitter:description" content="Deterministic guardrails, private-policy ZK, agent interfaces, and post-quantum readiness plans.">
   <meta name="twitter:image" content="https://stellarzerolab.com/og-cover.png?v=20260812">
   <meta name="theme-color" content="#0b0f14">
 
@@ -812,8 +812,8 @@
             <h1><span class="accent">From proven controls</span> to a production service.</h1>
             <p class="lead">
               The core guardrail, ZK, MCP, Skills, and x402 transport layers now exist.
-              The current work is to simplify the public surface, stabilize operations,
-              and prove the service boundary before any production activation.
+              The roadmap covers production readiness and
+              <a class="text-decoration-underline" href="#post-quantum">post-quantum compatibility</a> for one Stellar workflow.
             </p>
           </div>
         </div>
@@ -931,6 +931,31 @@
           </ul>
         </li>
       </ol>
+    </section>
+
+    <section id="post-quantum" class="container section-shell" aria-labelledby="post-quantum-title">
+      <div class="section-card glass soft interactive-card reveal">
+        <h2 id="post-quantum-title">Post-quantum readiness</h2>
+        <p class="lead">
+          Post-quantum compatibility is a design goal. The first milestone is a tested migration
+          for one existing NeuroChain workflow.
+        </p>
+        <ol class="timeline-list">
+          <li><i class="bi bi-arrow-right-circle" aria-hidden="true"></i><span><strong>Map the cryptography.</strong> Identify who controls signing, proof verification, and the protection of sensitive data in transit and at rest.</span></li>
+          <li><i class="bi bi-arrow-right-circle" aria-hidden="true"></i><span><strong>Validate the signing path.</strong> Stellar Protocol 30 enables ML-DSA signature verification in Soroban contracts. Classic account signing follows a separate Stellar protocol rollout.</span></li>
+          <li><i class="bi bi-arrow-right-circle" aria-hidden="true"></i><span><strong>Evaluate a proof migration.</strong> Our existing Groth16 receipts use classical cryptography. Evaluate post-quantum proof candidates for privacy, verification cost, and compatibility with Stellar.</span></li>
+        </ol>
+        <p>
+          Migration tests must preserve the exact ActionPlan binding, deterministic policy decisions,
+          and separate authorization to execute. A readiness claim will name the tested workflow,
+          its cryptographic methods, and its remaining dependencies.
+        </p>
+        <p class="mb-0">
+          <a class="text-decoration-underline" href="https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update">Stellar's post-quantum roadmap</a>
+          <span aria-hidden="true"> · </span>
+          <a class="text-decoration-underline" href="https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final">NIST guidance on crypto agility</a>
+        </p>
+      </div>
     </section>
 
     <section class="container section-shell">
