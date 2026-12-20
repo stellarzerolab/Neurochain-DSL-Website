@@ -489,6 +489,23 @@
       object-position: top center;
       transition: transform .65s var(--ease), filter .35s ease;
     }
+    .orbit-preview {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, .6fr));
+      align-items: center;
+      gap: 20px;
+      padding: clamp(24px, 5vw, 58px);
+      background: radial-gradient(ellipse at 20% 5%, #14303b, #080c10 70%);
+    }
+    .orbit-preview strong { display: block; font-size: clamp(24px, 3.6vw, 42px); line-height: 1.15; color: var(--text); }
+    .orbit-preview small { color: var(--muted); font: 600 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .orbit-preview > div { min-width: 0; }
+    .orbit-preview > div:not(:first-child) { border-left: 1px solid var(--line); padding-left: 17px; }
+    .orbit-preview > div:last-child strong { color: var(--mint); }
+    @media (max-width: 760px) {
+      .orbit-preview { grid-template-columns: 1fr 1fr; gap: 20px 14px; }
+      .orbit-preview > div:not(:first-child) { padding-left: 11px; }
+    }
     .product-stage-bar {
       display: flex;
       align-items: center;
@@ -726,7 +743,7 @@
         font-size: 0;
       }
       .product-stage-bar > span:nth-child(2)::after {
-        content: "stellar-cli";
+        content: "full-orbit";
         font: 600 10px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
       }
       .product-stage-bar .window-dots { gap: 4px; }
@@ -832,12 +849,12 @@
         <a href="about.html"><i class="bi bi-stars" aria-hidden="true"></i> About</a>
         <a href="roadmap.html"><i class="bi bi-signpost-2" aria-hidden="true"></i> Roadmap</a>
         <a href="https://github.com/stellarzerolab/Neurochain-DSL-Stellar" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
-        <a class="nav-mobile-demo" href="stellar-cli.html"><i class="bi bi-terminal" aria-hidden="true"></i> Open Demo</a>
+        <a class="nav-mobile-demo" href="full-orbit.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Open Demo</a>
       </nav>
 
       <div class="nav-action">
-        <a class="button button-primary nav-cta" href="stellar-cli.html">
-          <span class="nav-cta-icon"><i class="bi bi-terminal" aria-hidden="true"></i></span>
+        <a class="button button-primary nav-cta" href="full-orbit.html">
+          <span class="nav-cta-icon"><i class="bi bi-play-circle" aria-hidden="true"></i></span>
           <span>Open Demo</span>
         </a>
         <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
@@ -922,25 +939,30 @@
         <div class="section-head proof-head reveal">
           <img class="proof-stellar-logo" src="stellar-logo-white.png" alt="Stellar">
           <div class="proof-copy">
-            <p class="eyebrow"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i><span>Running on testnet</span></p>
-            <h2 class="section-title">Inspect the full proof path in the browser.</h2>
-            <p class="section-copy">The hosted CLI exposes planning, all three decision states, read-only Soroban verification, and a separate explicit testnet attestation action.</p>
+            <p class="eyebrow"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i><span>Full Orbit 2026</span></p>
+            <h2 class="section-title">Run a verified agent payment flow in your browser.</h2>
+            <p class="section-copy">See the actual ONNX model, deterministic policy, Groth16, Soroban, x402 exact and Bazaar service delivery run together on our server in an isolated offline session.</p>
           </div>
         </div>
 
         <div class="product-stage reveal">
           <div class="product-stage-bar">
             <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>stellarzerolab.com / stellar-cli</span>
-            <span>testnet</span>
+            <span>stellarzerolab.com / full-orbit</span>
+            <span>recorded Testnet evidence</span>
           </div>
-          <img src="stellar-promo.png" alt="NeuroChain Stellar CLI showing its REPL and workspace" width="1245" height="567" loading="lazy">
+          <div class="orbit-preview">
+            <div><small>19 December · confirmed payment</small><strong>One approval,<br>one service credit.</strong></div>
+            <div><small>Payment to Alice</small><strong>5 NCPT</strong></div>
+            <div><small>Network fee</small><strong>23,818</strong><small>stroops</small></div>
+            <div><small>Local delivery</small><strong>1 credit</strong></div>
+          </div>
         </div>
         <div class="product-caption reveal">
-          <p>Generate a wallet, run the ZK guardrail demo, verify the receipt on Stellar, and inspect the resulting testnet evidence without submitting the underlying ActionPlan.</p>
+          <p>Run the offline proof and payment workflow, inspect the recorded Testnet receipt and see why a different resource or repeated request cannot receive another credit.</p>
           <div class="product-actions">
-            <a class="button button-primary button-compact" href="stellar-cli.html"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>Open live CLI</span></a>
-            <a class="button button-secondary button-compact" href="help.html"><i class="bi bi-book" aria-hidden="true"></i><span>Help &amp; Docs</span></a>
+            <a class="button button-primary button-compact" href="full-orbit.html"><i class="bi bi-play-circle" aria-hidden="true"></i><span>Run Full Orbit</span></a>
+            <a class="button button-secondary button-compact" href="stellar-cli.html"><i class="bi bi-terminal" aria-hidden="true"></i><span>Developer CLI</span></a>
           </div>
         </div>
       </div>
@@ -1012,7 +1034,7 @@
           <h2>Run the guardrail flow yourself.</h2>
         </div>
         <div class="cta-actions">
-          <a class="button button-primary" href="stellar-cli.html"><i class="bi bi-terminal"></i> Launch the CLI</a>
+          <a class="button button-primary" href="full-orbit.html"><i class="bi bi-play-circle"></i> Run Full Orbit</a>
           <a class="button button-secondary" href="https://github.com/stellarzerolab/Neurochain-DSL-Stellar" target="_blank" rel="noopener"><i class="bi bi-github"></i> Explore the code</a>
         </div>
       </div>

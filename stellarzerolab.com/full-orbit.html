@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b0e">
+  <meta name="description" content="Run NeuroChain's Full Orbit demonstration: one exact authorization, one x402 payment and one Bazaar service credit.">
+  <title>Full Orbit · NeuroChain on Stellar</title>
+  <link rel="canonical" href="https://stellarzerolab.com/full-orbit">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/full-orbit.css">
+  <script src="/full-orbit.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#demo">Skip to demo</a>
+  <header class="header">
+    <nav class="wrap navigation" aria-label="Main navigation">
+      <a class="brand" href="/"><img src="/favicon-32.png" alt="" width="30" height="30"> NeuroChain <span> / </span> Stellar</a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/stellar-cli">Developer CLI</a>
+        <a href="https://github.com/stellarzerolab/Neurochain-DSL-Stellar">GitHub ↗</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap" id="demo">
+    <section class="intro">
+      <div class="eyebrow"><span class="orbit-dot"></span> Stellar Hacks · Full Orbit 2026</div>
+      <h1>One approval.<br><span>One payment.</span><br>One service credit.</h1>
+      <p class="lede">Can an AI agent buy a service without exceeding the owner's authorization? Run NeuroChain's real policy, proof, x402 and Bazaar workflow in an isolated offline session.</p>
+      <div class="intro-meta">
+        <span>Hosted on StellarZeroLab</span>
+        <span id="release-label">Checking demo service…</span>
+      </div>
+    </section>
+
+    <section class="demo-grid" aria-label="Interactive demonstration">
+      <div class="panel request-panel">
+        <div class="panel-top"><span class="eyebrow small">The request</span><span class="pill">Scripted agent</span></div>
+        <div class="message">
+          <div class="avatar" aria-hidden="true">U</div>
+          <div><p class="role">User</p><p class="prompt">Buy one service credit from Alice for up to 5 test tokens.</p></div>
+        </div>
+        <dl class="order-summary">
+          <div><dt>Recipient</dt><dd>Alice</dd></div>
+          <div><dt>Maximum price</dt><dd>5 test tokens</dd></div>
+          <div><dt>Service</dt><dd>1 credit</dd></div>
+        </dl>
+        <button id="run-demo" class="run-button" type="button"><span class="play" aria-hidden="true"></span><span id="run-label">Run the offline demo</span></button>
+        <p id="run-hint" class="hint">A real server-side run takes a few seconds. No wallet or new Testnet payment is needed.</p>
+        <div class="run-state" id="run-state" role="status" aria-live="polite">
+          <span class="state-light" aria-hidden="true"></span><span id="state-text">Awaiting your run</span><span id="elapsed" aria-hidden="true"></span>
+        </div>
+        <div id="agent-answer" class="agent-answer" hidden>
+          <div class="avatar agent-avatar" aria-hidden="true">N</div>
+          <div><p class="role">NeuroChain agent</p><p id="answer-text">Service credit delivered.</p><code id="order-id"></code></div>
+        </div>
+      </div>
+
+      <div class="panel verification-panel" aria-label="Verification pipeline">
+        <div class="panel-top"><span class="eyebrow small">Verification pipeline</span><span id="pipeline-state" class="pill">Ready</span></div>
+        <ol class="pipeline">
+          <li data-step="model"><span class="indicator" aria-hidden="true"></span><div><h2>Stellar ONNX model</h2><p id="step-model">Classify the exact purchase instruction.</p></div></li>
+          <li data-step="discovery"><span class="indicator" aria-hidden="true"></span><div><h2>Bazaar &amp; ActionPlan</h2><p id="step-discovery">Discover service and bind payment terms.</p></div></li>
+          <li data-step="policy"><span class="indicator" aria-hidden="true"></span><div><h2>Deterministic policy</h2><p id="step-policy">Evaluate the exact typed plan.</p></div></li>
+          <li data-step="proof"><span class="indicator" aria-hidden="true"></span><div><h2>Groth16 &amp; owner approval</h2><p id="step-proof">Verify proof and consume the one-time authorization.</p></div></li>
+          <li data-step="payment"><span class="indicator" aria-hidden="true"></span><div><h2>x402 exact</h2><p id="step-payment">Validate the direct token transfer.</p></div></li>
+          <li data-step="delivery"><span class="indicator" aria-hidden="true"></span><div><h2>Bazaar service delivery</h2><p id="step-delivery">Issue a single credit against the bound local settlement.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="results" aria-labelledby="outcomes-title">
+      <div class="section-head"><div><p class="eyebrow small">Observed results</p><h2 id="outcomes-title">What happens if the agent tries something else?</h2></div><span id="checks-status" class="muted">Run the demo to verify</span></div>
+      <div class="outcomes">
+        <article class="outcome"><h3>Changed amount</h3><span data-outcome="price" class="outcome-result">Awaiting run</span><p>Raise the price after approval.</p></article>
+        <article class="outcome"><h3>Changed recipient</h3><span data-outcome="recipient" class="outcome-result">Awaiting run</span><p>Replace Alice with another address.</p></article>
+        <article class="outcome"><h3>Pending settlement</h3><span data-outcome="pending" class="outcome-result">Awaiting run</span><p>Request the service before confirmation.</p></article>
+        <article class="outcome"><h3>Different resource</h3><span data-outcome="resource" class="outcome-result">Awaiting run</span><p>Reuse the payment for another service.</p></article>
+        <article class="outcome"><h3>Matching order</h3><span data-outcome="correct" class="outcome-result">Awaiting run</span><p>Deliver to the one pre-bound order.</p></article>
+        <article class="outcome"><h3>Concurrent / repeat call</h3><span data-outcome="replay" class="outcome-result">Awaiting run</span><p>Attempt an additional delivery.</p></article>
+      </div>
+    </section>
+
+    <section class="receipt" aria-labelledby="receipt-title">
+      <div>
+        <p class="eyebrow small">Recorded Testnet evidence · 19 Dec 2026</p>
+        <h2 id="receipt-title">5 NCPT settled on Stellar.</h2>
+        <p>A previous x402 Testnet payment delivered one local credit to its pre-bound Bazaar order. The offline run verifies that saved receipt and separately executes the SDK payment scenario.</p>
+        <a class="source-link" href="https://stellar.expert/explorer/testnet/tx/ea89bf7901e456ba77a064e966d8d81369cc15ef7d8fe15e5f4c772f7a219792" target="_blank" rel="noopener noreferrer">Verify Testnet transaction ↗</a>
+      </div>
+      <dl class="receipt-stats">
+        <div><dt>Network fee</dt><dd>23,818 <small>stroops</small></dd></div>
+        <div><dt>Local credit delivered</dt><dd>1</dd></div>
+        <div><dt>Ledger</dt><dd>6,334,061</dd></div>
+        <div><dt>Order</dt><dd><code>full-orbit-ncpt-credit-20261219-01</code></dd></div>
+      </dl>
+    </section>
+    <details class="evidence panel" id="evidence" hidden>
+      <summary>Inspect this run's exact evidence</summary>
+      <dl id="evidence-record"></dl>
+    </details>
+    <footer><span>NeuroChain · Full Orbit</span><a href="https://github.com/stellarzerolab/Neurochain-DSL-Stellar/tree/main/hackathons/stellar-full-orbit">Source and reproducible offline instructions ↗</a></footer>
+  </main>
+</body>
+</html>
