@@ -161,12 +161,8 @@
       </section>
       <div class="demo-foot">
         <span id="release-label">Checking demo service…</span>
-        <a href="#receipt">Recorded Testnet payment <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+        <a href="#verify">Verify it yourself <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
       </div>
-      <details class="evidence" id="evidence" hidden>
-        <summary>Inspect the evidence for this run</summary>
-        <dl id="evidence-record"></dl>
-      </details>
 
       <section class="results" aria-labelledby="outcomes-title">
         <div class="section-head">
@@ -201,22 +197,37 @@
         </div>
       </section>
 
-      <section class="receipt" id="receipt" aria-labelledby="receipt-title">
-        <div>
-          <p class="eyebrow">Recorded Testnet payment · 19 Dec 2026</p>
-          <h2 id="receipt-title">Alice received 5 NCPT.</h2>
-          <p>Stellar Testnet confirmed the x402 payment. The local Bazaar service recorded one credit for the matching order. Each offline run checks this saved receipt separately.</p>
-          <div class="receipt-links">
-            <a href="https://stellar.expert/explorer/testnet/tx/ea89bf7901e456ba77a064e966d8d81369cc15ef7d8fe15e5f4c772f7a219792" target="_blank" rel="noopener noreferrer">Verify payment <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-            <a href="https://github.com/stellarzerolab/Neurochain-DSL-Stellar/blob/main/hackathons/stellar-full-orbit/testnet-credit-receipt.json" target="_blank" rel="noopener noreferrer">Inspect credit record <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      <section id="verify" aria-labelledby="verify-title">
+        <h2 id="verify-title">Verify it yourself</h2>
+        <div class="records">
+          <details class="evidence" id="evidence" hidden>
+            <summary class="record">
+              <i class="bi bi-braces" aria-hidden="true"></i>
+              <span><strong>Your offline run</strong>Inspect the plan hashes, policy commitment and local credit from this simulated purchase.</span>
+              <span class="record-action">Inspect run evidence <i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+            </summary>
+            <dl id="evidence-record"></dl>
+          </details>
+          <a class="record run-invite" href="#run-demo">
+            <i class="bi bi-braces" aria-hidden="true"></i>
+            <span><strong>Your offline run</strong>Run the demo to inspect the plan hashes, policy commitment and local credit.</span>
+            <span class="record-action">Go to demo <i class="bi bi-arrow-up" aria-hidden="true"></i></span>
+          </a>
+          <div id="receipt">
+            <p class="eyebrow">Recorded purchase · 19 Dec 2026</p>
+            <a class="record" href="https://stellar.expert/explorer/testnet/tx/ea89bf7901e456ba77a064e966d8d81369cc15ef7d8fe15e5f4c772f7a219792" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-receipt" aria-hidden="true"></i>
+              <span><strong>Stellar Testnet payment</strong>Alice received 5 NCPT via x402. Ledger 6,334,061 · Fee 23,818 stroops</span>
+              <span class="record-action">Verify on Stellar.Expert <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+            </a>
+            <a class="record" href="https://github.com/stellarzerolab/Neurochain-DSL-Stellar/blob/main/hackathons/stellar-full-orbit/testnet-credit-receipt.json" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-box-seam" aria-hidden="true"></i>
+              <span><strong>Bazaar service credit</strong>The local service issued one credit for order <code>full-orbit-ncpt-credit-20261219-01</code>.</span>
+              <span class="record-action">Inspect credit on GitHub <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+            </a>
           </div>
+          <p class="match-hint">To link the payment to the credit, compare the transaction hash on Stellar.Expert with <code>delivery.access.transactionHash</code> in the credit record.</p>
         </div>
-        <dl class="receipt-stats">
-          <div><dt>Network fee</dt><dd>23,818 stroops</dd></div>
-          <div><dt>Ledger</dt><dd>6,334,061</dd></div>
-          <div><dt>Local delivery</dt><dd>1 credit</dd></div>
-          <div><dt>Order</dt><dd><code>full-orbit-ncpt-credit-20261219-01</code></dd></div>
-        </dl>
       </section>
     </div>
   </main>
