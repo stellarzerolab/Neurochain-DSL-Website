@@ -475,7 +475,7 @@ a:hover { color: var(--nc-cyan); }
   z-index: -1 !important;
   opacity: 1 !important;
   animation: none !important;
-  background: linear-gradient(90deg, rgba(8, 11, 14, .98) 0%, rgba(8, 11, 14, .92) 42%, rgba(8, 11, 14, .38) 78%, rgba(8, 11, 14, .62) 100%) !important;
+  background: linear-gradient(90deg, #080b0ef5 0%, #080b0ee6 38%, #080b0eaa 80%, #080b0ed9 100%) !important;
   mask-image: none !important;
 }
 
@@ -491,6 +491,11 @@ a:hover { color: var(--nc-cyan); }
 
 .nc-content-page .hero-copy {
   max-width: 760px;
+}
+
+.nc-content-page :is(h1, h2, h3, h4) {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  text-wrap: balance;
 }
 
 .nc-content-page .hero-copy h1 {
@@ -621,24 +626,32 @@ a:hover { color: var(--nc-cyan); }
   padding: 0 0 16px !important;
 }
 
-.nc-roadmap-page .roadmap-panel .timeline {
-  padding: 0 !important;
+.nc-roadmap-page .track {
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
-
-.nc-roadmap-page .roadmap-panel .timeline::before,
-.nc-roadmap-page .roadmap-panel .timeline-item::before {
-  display: none !important;
+.track a {
+  display: block;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--nc-line);
+  font: 600 17px/1.35 "Space Grotesk", system-ui, sans-serif;
 }
-
-.nc-roadmap-page .roadmap-panel .timeline-item {
-  margin: 0 !important;
-  padding: 18px 0 !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--nc-line) !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+.track small {
+  display: block;
+  margin-top: 3px;
+  font: 13px/1.35 ui-monospace, Consolas, monospace;
 }
+.track .now { color: var(--nc-mint); }
+.track .next { color: var(--nc-cyan); }
+.track .later { color: var(--nc-amber); }
+.nc-roadmap-page .timeline-list a {
+  color: var(--nc-cyan);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.nc-roadmap-page .hero-copy > a { margin-top: 12px; }
+.nc-roadmap-page #timeline { padding-block: 0; border-top: 0; }
 
 .nc-roadmap-page main > .container.mt-4 > .timeline {
   padding: 0 !important;
@@ -652,7 +665,8 @@ a:hover { color: var(--nc-cyan); }
 
 .nc-roadmap-page main > .container.mt-4 > .timeline > .timeline-item {
   display: grid;
-  grid-template-columns: minmax(210px, .36fr) minmax(0, 1fr);
+  grid-template-columns: minmax(240px, .48fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   column-gap: 48px;
   margin: 0 !important;
   padding: 38px 0 !important;
@@ -675,7 +689,7 @@ a:hover { color: var(--nc-cyan); }
 
 .nc-roadmap-page main > .container.mt-4 .timeline-item h3 {
   margin-top: 8px;
-  font-size: clamp(24px, 2.4vw, 34px) !important;
+  font: 600 clamp(24px, 2.2vw, 31px)/1.16 "Space Grotesk", system-ui, sans-serif;
 }
 
 .nc-roadmap-page main > .container.mt-4 .timeline-list {

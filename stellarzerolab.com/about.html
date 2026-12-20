@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>StellarZeroLab · About</title>
-  <meta name="description" content="About StellarZeroLab, the lab building NeuroChain DSL: typed Stellar actions, deterministic guardrails, private-policy proofs, and explicit execution boundaries." />
+  <title>About StellarZeroLab · NeuroChain DSL for Stellar</title>
+  <meta name="description" content="Meet the lab building NeuroChain DSL for Stellar. Explore the Full Orbit demo and earlier work on private-policy proofs and agent payments." />
   <link rel="canonical" href="https://stellarzerolab.com/about">
 
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -14,14 +14,14 @@
   <link rel="icon" type="image/png" sizes="180x180" href="favicon-180.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <meta property="og:title" content="StellarZeroLab · About">
-  <meta property="og:description" content="The thinking behind NeuroChain DSL and its deterministic security boundary for AI agents and automated Stellar workflows.">
+  <meta property="og:title" content="About StellarZeroLab · NeuroChain DSL for Stellar">
+  <meta property="og:description" content="Meet the lab building NeuroChain DSL for Stellar. Explore the Full Orbit demo and earlier work on private-policy proofs and agent payments.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://stellarzerolab.com/about">
   <meta property="og:image" content="https://stellarzerolab.com/og-cover.png?v=20260812">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="StellarZeroLab · About">
-  <meta name="twitter:description" content="About StellarZeroLab and the deterministic security boundary behind NeuroChain DSL.">
+  <meta name="twitter:title" content="About StellarZeroLab · NeuroChain DSL for Stellar">
+  <meta name="twitter:description" content="Meet the lab building NeuroChain DSL for Stellar. Explore the Full Orbit demo and earlier work on private-policy proofs and agent payments.">
   <meta name="twitter:image" content="https://stellarzerolab.com/og-cover.png?v=20260812">
   <meta name="theme-color" content="#0b0f14">
 
@@ -365,7 +365,7 @@
     .info-card.interfaces .icon{color:#22c55e}
     .validation-grid{
       display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
+      grid-template-columns:repeat(3,minmax(0,1fr));
       margin-top:1.35rem;
       border-top:1px solid rgba(125,211,252,.18);
       border-bottom:1px solid rgba(125,211,252,.18);
@@ -376,7 +376,6 @@
     }
     .validation-item + .validation-item{
       padding-left:1.75rem;
-      padding-right:0;
       border-left:1px solid rgba(125,211,252,.18);
     }
     .validation-meta{
@@ -673,12 +672,13 @@
         <a href="index.html">Home</a>
         <a class="is-current" href="about.html" aria-current="page"><i class="bi bi-stars" aria-hidden="true"></i> About</a>
         <a href="roadmap.html"><i class="bi bi-signpost-2" aria-hidden="true"></i> Roadmap</a>
+        <a href="/help">Docs</a>
         <a href="https://github.com/stellarzerolab/Neurochain-DSL-Stellar" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
-        <a class="site-nav-mobile-demo" href="full-orbit.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Open Demo</a>
+        <a class="site-nav-mobile-demo" href="/full-orbit"><i class="bi bi-play-circle" aria-hidden="true"></i> Run Full Orbit</a>
       </nav>
 
       <div class="site-nav-action">
-        <a class="site-nav-cta" href="full-orbit.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Open Demo</a>
+        <a class="site-nav-cta" href="/full-orbit"><i class="bi bi-play-circle" aria-hidden="true"></i> Run Full Orbit</a>
         <button class="site-menu-button" id="siteMenuButton" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNavLinks">
           <i class="bi bi-list" aria-hidden="true"></i>
         </button>
@@ -693,9 +693,9 @@
       <div class="row align-items-center g-4">
         <div class="col-xl-7">
           <div class="hero-copy reveal">
-            <h1><span class="accent">About</span> the lab behind <span class="muted-strong">NeuroChain DSL</span>.</h1>
+            <h1><span class="accent">About</span> the lab</h1>
             <p class="lead">
-              StellarZeroLab builds NeuroChain DSL, a deterministic security layer for AI agents and automated Stellar workflows. Requests become typed ActionPlans, pass guardrails, and can be proven against private policy before execution.
+              StellarZeroLab builds NeuroChain DSL for Stellar. We help developers check what an agent plans to do and give owners control over each payment.
             </p>
           </div>
         </div>
@@ -706,16 +706,16 @@
             </div>
             <ul class="panel-list">
               <li>
-                <strong>Determinism over guesswork</strong>
+                <strong>Deterministic policy</strong>
                 <span>Every action becomes an inspectable and testable typed plan.</span>
               </li>
               <li>
                 <strong>Evidence before authority</strong>
-                <span>A valid payment or proof never grants permission to execute.</span>
+                <span>The proof verifies a policy decision. The owner authorizes the exact transfer.</span>
               </li>
               <li>
-                <strong>Built on real Stellar paths</strong>
-                <span>Soroban verification and x402 testnet flows use real runtime integrations.</span>
+                <strong>Stellar Testnet pilot</strong>
+                <span>An x402 exact payment to Alice delivered one local Bazaar service credit.</span>
               </li>
             </ul>
           </div>
@@ -728,21 +728,21 @@
     <section class="container section-shell">
       <div class="section-card glass soft interactive-card reveal">
         <h2>What StellarZeroLab builds</h2>
-        <p class="lead">One deterministic runtime, three clear surfaces: policy evaluation, private proof, and safe agent integration.</p>
+        <p class="lead">The same runtime supports policy checks, private proofs and agent integrations.</p>
         <div class="card-grid" data-stagger>
           <div class="info-card runtime interactive-card reveal">
             <div class="icon"><i class="bi bi-shield-check"></i></div>
-            <h4>NeuroChain Runtime</h4>
+            <h4>NeuroChain DSL runtime</h4>
             <p>Turns AI and automation requests into typed Stellar ActionPlans and applies deterministic guardrails before execution.</p>
           </div>
           <div class="info-card zk interactive-card reveal">
             <div class="icon"><i class="bi bi-fingerprint"></i></div>
-            <h4>ZK Guardrail Attestation</h4>
+            <h4>Private-policy ZK proof</h4>
             <p>Proves private-policy decisions with RISC Zero and verifies the receipt on Soroban without revealing owner rules.</p>
           </div>
           <div class="info-card interfaces interactive-card reveal">
             <div class="icon"><i class="bi bi-diagram-3"></i></div>
-            <h4>Agent Interfaces</h4>
+            <h4>Agent interfaces</h4>
             <p>Exposes the same no-submit Plan, Evaluate, Prove, Verify workflow through CLI, API, MCP, and Skills.</p>
           </div>
         </div>
@@ -751,12 +751,11 @@
 
     <section class="container section-shell">
       <div class="section-card glass soft interactive-card reveal">
-        <h2>How we think about the stack</h2>
-        <p class="lead">The architecture stays legible by separating intent, policy, proof, payment, and execution authority.</p>
+        <h2>Who can authorize a payment?</h2>
         <div class="split-grid principles-grid">
           <div class="copy-card reveal">
             <p>
-              NeuroChain exists because AI and automation should not move directly from intent to blockchain execution. Requests first become typed ActionPlans, then pass deterministic policy checks and optional private proof. Signing and submission remain separate, explicit operations.
+              An agent can propose a purchase. A proof shows whether that plan passed the owner’s private rules. The owner gives a separate, one-time authorization for the specific transfer.
             </p>
           </div>
           <div class="list-card reveal">
@@ -773,8 +772,14 @@
     <section class="container section-shell">
       <div class="section-card glass soft interactive-card reveal">
         <h2>Public validation</h2>
-        <p class="lead">Two public DoraHacks builds tested separate parts of the same safety architecture against real Stellar workflows.</p>
+        <p class="lead">Full Orbit brings together the payment and verification work from two earlier DoraHacks builds.</p>
         <div class="validation-grid" data-stagger>
+          <article class="validation-item reveal">
+            <div class="validation-meta"><i class="bi bi-globe2" aria-hidden="true"></i><span>Stellar Hacks · December 2026</span></div>
+            <h3>Full Orbit</h3>
+            <p>One x402 exact payment of 5 NCPT on Stellar Testnet delivered a single local credit to the matching Bazaar order. Try the offline workflow and inspect the saved receipt.</p>
+            <a class="validation-link" href="/full-orbit">Run Full Orbit <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </article>
           <article class="validation-item reveal">
             <div class="validation-meta"><i class="bi bi-credit-card-2-front" aria-hidden="true"></i><span>DoraHacks build 42760 / x402</span></div>
             <h3>Neurochain-DSL-Stellar</h3>
@@ -817,10 +822,10 @@
 
     <section class="about-cta">
       <div class="container about-cta-inner reveal">
-        <h2>Run the guardrail flow yourself.</h2>
+        <h2>Try Full Orbit.</h2>
         <div class="about-cta-actions">
-          <a class="about-action about-action-primary" href="stellar-cli.html"><i class="bi bi-terminal" aria-hidden="true"></i><span>Launch the CLI</span></a>
-          <a class="about-action" href="https://github.com/stellarzerolab/Neurochain-DSL-Stellar" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i><span>Explore the code</span></a>
+          <a class="about-action about-action-primary" href="/full-orbit"><i class="bi bi-play-circle" aria-hidden="true"></i><span>Run Full Orbit</span></a>
+          <a class="about-action" href="/stellar-cli"><i class="bi bi-terminal" aria-hidden="true"></i><span>Developer CLI</span></a>
         </div>
       </div>
     </section>
@@ -838,47 +843,9 @@
     </div>
   </footer>
 
+  <script src="/site-menu.js" defer></script>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-
-    (function () {
-      const header = document.getElementById('siteHeader');
-      const menuButton = document.getElementById('siteMenuButton');
-      const navLinks = document.getElementById('siteNavLinks');
-      if (!header || !menuButton || !navLinks) return;
-
-      const closeMenu = ({ restoreFocus = false } = {}) => {
-        if (!navLinks.classList.contains('is-open')) return;
-        navLinks.classList.remove('is-open');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Open navigation');
-        menuButton.querySelector('i').className = 'bi bi-list';
-        if (restoreFocus) menuButton.focus();
-      };
-
-      const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 18);
-      updateHeader();
-      window.addEventListener('scroll', updateHeader, { passive: true });
-
-      menuButton.addEventListener('click', () => {
-        const open = navLinks.classList.toggle('is-open');
-        menuButton.setAttribute('aria-expanded', String(open));
-        menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-        menuButton.querySelector('i').className = open ? 'bi bi-x-lg' : 'bi bi-list';
-      });
-      navLinks.addEventListener('click', (event) => {
-        if (event.target.closest('a')) closeMenu();
-      });
-      document.addEventListener('click', (event) => {
-        if (!header.contains(event.target)) closeMenu();
-      });
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeMenu({ restoreFocus: true });
-      });
-      window.addEventListener('resize', () => {
-        if (window.innerWidth > 1120) closeMenu();
-      });
-    })();
 
     (function () {
       const progressFill = document.getElementById('scrollProgressFill');

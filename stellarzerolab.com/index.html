@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>NeuroChain DSL | Deterministic Guardrails for Stellar</title>
-  <meta name="description" content="NeuroChain turns AI and automation requests into typed Stellar ActionPlans, evaluates private policies, proves decisions with zero knowledge, and verifies them on Stellar without automatic execution.">
+  <title>NeuroChain DSL for Stellar · StellarZeroLab</title>
+  <meta name="description" content="Private authorization for AI agents on Stellar. Run Full Orbit to check a purchase against a private policy and a one-time owner authorization.">
   <link rel="canonical" href="https://stellarzerolab.com/">
   <meta name="theme-color" content="#080b0e">
 
@@ -14,8 +14,8 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" as="image" href="hero-guardrail-system.png">
 
-  <meta property="og:title" content="NeuroChain DSL | Deterministic Guardrails for Stellar">
-  <meta property="og:description" content="Plan, evaluate, prove, and verify AI and automation actions before execution.">
+  <meta property="og:title" content="NeuroChain DSL for Stellar · StellarZeroLab">
+  <meta property="og:description" content="Private authorization for AI agents on Stellar. Run Full Orbit to check a purchase against a private policy and a one-time owner authorization.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://stellarzerolab.com/">
   <meta property="og:image" content="https://stellarzerolab.com/og-cover.png?v=20260812">
@@ -284,6 +284,7 @@
     }
     .hero-content { padding: calc(var(--nav-h) + 54px) 0 44px; }
     .hero-copy { max-width: 1180px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
     h1 {
       position: relative;
       margin: 0;
@@ -327,16 +328,16 @@
     }
     .hero-system-row {
       position: relative;
-      width: min(100%, 1160px);
+      width: min(100%, 680px);
       margin-top: 42px;
       padding-top: 24px;
       border-top: 1px solid rgba(194,204,209,.5);
     }
     .hero-subtitle {
-      max-width: 660px;
+      max-width: 610px;
       margin: 0;
       color: #c2ccd1;
-      font-size: 27px;
+      font-size: 22px;
       line-height: 1.34;
       font-weight: 470;
       opacity: 0;
@@ -462,7 +463,7 @@
       align-self: start;
       width: 220px;
       height: auto;
-      margin: 24px 0 0 clamp(28px, 3vw, 54px);
+      margin: 24px 0 0;
     }
     .product-stage {
       position: relative;
@@ -530,6 +531,7 @@
       margin-top: 26px;
     }
     .product-caption p { margin: 0; max-width: 720px; color: var(--muted); }
+    .product-caption p a { color: var(--cyan); text-decoration: underline; text-underline-offset: .2em; }
     .product-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
     .button-compact {
       position: relative;
@@ -693,7 +695,7 @@
       .hero { min-height: 780px; }
       h1 { font-size: 100px; }
       .hero-title-dsl { font-size: 24px; }
-      .hero-subtitle { font-size: 27px; }
+      .hero-subtitle { font-size: 22px; }
       .hero-media img { object-position: 60% 50%; }
       .hero-media::after { background: linear-gradient(90deg, rgba(8,11,14,.98), rgba(8,11,14,.82) 55%, rgba(8,11,14,.56)), linear-gradient(0deg, rgba(8,11,14,.92), transparent 48%); }
       .flow-grid { grid-template-columns: repeat(2, 1fr); }
@@ -720,10 +722,12 @@
       .hero-media::after { background: linear-gradient(0deg, rgba(8,11,14,.99) 12%, rgba(8,11,14,.76) 76%, rgba(8,11,14,.42)); }
       .hero-content { padding: clamp(140px, 20svh, 180px) 0 36px; }
       .section-title { font-size: 42px; }
-      h1 { display: grid; gap: 10px; font-size: 64px; }
-      .hero-title-dsl { justify-self: start; margin-top: 0; font-size: 18px; }
+      h1 { display: flex; flex-direction: column; gap: 10px; font-size: min(14vw, 72px); }
+      .hero-title-dsl { margin-top: 0; font-size: 18px; }
       .hero-system-row { display: block; margin-top: 26px; padding-top: 18px; }
-      .hero-subtitle { margin-top: 18px; font-size: 21px; }
+      .hero-subtitle { margin-top: 0; font-size: 18px; }
+      .hero-actions { gap: 8px; margin-top: 24px; }
+      .hero-actions .button { padding-inline: 12px; font-size: 13px; }
       .flow-grid { grid-template-columns: 1fr; }
       .flow-step { min-height: 146px; border-right: 1px solid var(--line); }
       .flow-step h2 { margin-top: 24px; }
@@ -772,7 +776,6 @@
     }
 
     @media (max-width: 380px) {
-      h1 { font-size: 50px; }
       .section-title { font-size: 38px; }
       .boundary h2 { font-size: 43px; }
       .cta h2 { font-size: 42px; }
@@ -844,18 +847,18 @@
 
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
         <a href="#system">Features</a>
-        <a href="#interfaces">Surfaces</a>
-        <a href="#proof">Tech</a>
+        <a href="#proof">Evidence</a>
+        <a href="#interfaces">Interfaces</a>
         <a href="about.html"><i class="bi bi-stars" aria-hidden="true"></i> About</a>
         <a href="roadmap.html"><i class="bi bi-signpost-2" aria-hidden="true"></i> Roadmap</a>
         <a href="https://github.com/stellarzerolab/Neurochain-DSL-Stellar" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
-        <a class="nav-mobile-demo" href="full-orbit.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Open Demo</a>
+        <a class="nav-mobile-demo" href="/full-orbit"><i class="bi bi-play-circle" aria-hidden="true"></i> Run Full Orbit</a>
       </nav>
 
       <div class="nav-action">
-        <a class="button button-primary nav-cta" href="full-orbit.html">
+        <a class="button button-primary nav-cta" href="/full-orbit">
           <span class="nav-cta-icon"><i class="bi bi-play-circle" aria-hidden="true"></i></span>
-          <span>Open Demo</span>
+          <span>Run Full Orbit</span>
         </a>
         <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
           <i class="bi bi-list" aria-hidden="true"></i>
@@ -871,12 +874,16 @@
       </div>
       <div class="shell hero-content">
         <div class="hero-copy">
-          <h1 id="heroTitle" aria-label="NeuroChain DSL">
+          <h1 id="heroTitle" aria-label="NeuroChain DSL for Stellar">
             <span class="hero-title-main" aria-hidden="true">NeuroChain</span>
             <span class="hero-title-dsl" aria-hidden="true">DSL</span>
           </h1>
           <div class="hero-system-row">
-            <p class="hero-subtitle"><strong>Guardrails before execution.</strong> Turn AI and automation requests into typed Stellar actions, prove private-policy decisions, and verify them on-chain.</p>
+            <p class="hero-subtitle"><strong>Private authorization for AI agents on Stellar.</strong> Give an agent permission to make one exact payment. NeuroChain DSL checks your private rules and binds your approval to the transfer.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/full-orbit"><i class="bi bi-play-circle" aria-hidden="true"></i> Run Full Orbit</a>
+            <a class="button button-secondary" href="/stellar-cli"><i class="bi bi-terminal" aria-hidden="true"></i> Developer CLI</a>
           </div>
         </div>
       </div>
@@ -887,12 +894,12 @@
         <article class="flow-step is-active" data-step="0">
           <span class="flow-index">01 / Request</span>
           <h2>Plan</h2>
-          <p>Convert intent into a canonical, typed Stellar ActionPlan.</p>
+          <p>Turn the purchase request into a typed Stellar ActionPlan.</p>
         </article>
         <article class="flow-step" data-step="1">
           <span class="flow-index">02 / Policy</span>
           <h2>Evaluate</h2>
-          <p>Apply deterministic allowlist, contract, amount, and approval rules.</p>
+          <p>Check the recipient, amount and contract against the owner’s policy.</p>
         </article>
         <article class="flow-step" data-step="2">
           <span class="flow-index">03 / Privacy</span>
@@ -902,7 +909,7 @@
         <article class="flow-step" data-step="3">
           <span class="flow-index">04 / Stellar</span>
           <h2>Verify</h2>
-          <p>Verify the known evaluator, decision, and audit binding on Soroban.</p>
+          <p>Verify the proof on Soroban. The transfer also requires a one-time owner authorization.</p>
         </article>
       </div>
     </section>
@@ -910,8 +917,8 @@
     <section class="section">
       <div class="shell outcome-layout">
         <div class="section-head reveal">
-          <h2 class="section-title">Automation can move fast. Authority should stay exact.</h2>
-          <p class="section-copy">NeuroChain gives AI agents, bots, scripts, and backend jobs one deterministic boundary before a Stellar action can move forward.</p>
+          <h2 class="section-title">What can the agent do?</h2>
+          <p class="section-copy">NeuroChain DSL returns a policy decision for every plan. The owner controls which transfer can proceed.</p>
         </div>
 
         <div class="outcome-list reveal" aria-label="Guardrail outcomes">
@@ -939,9 +946,9 @@
         <div class="section-head proof-head reveal">
           <img class="proof-stellar-logo" src="stellar-logo-white.png" alt="Stellar">
           <div class="proof-copy">
-            <p class="eyebrow"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i><span>Full Orbit 2026</span></p>
-            <h2 class="section-title">Run a verified agent payment flow in your browser.</h2>
-            <p class="section-copy">See the actual ONNX model, deterministic policy, Groth16, Soroban, x402 exact and Bazaar service delivery run together on our server in an isolated offline session.</p>
+            <p class="eyebrow"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i><span>Full Orbit</span></p>
+            <h2 class="section-title">Which order gets the credit?</h2>
+            <p class="section-copy">Run an offline purchase with simulated settlement. See how a Groth16 proof, one-time owner authorization and x402 exact checks limit Bazaar delivery to a single order.</p>
           </div>
         </div>
 
@@ -952,17 +959,17 @@
             <span>recorded Testnet evidence</span>
           </div>
           <div class="orbit-preview">
-            <div><small>19 December · confirmed payment</small><strong>One approval,<br>one service credit.</strong></div>
-            <div><small>Payment to Alice</small><strong>5 NCPT</strong></div>
+            <div><small>19 Dec 2026 · Stellar Testnet</small><strong>One payment to Alice.</strong></div>
+            <div><small>Amount</small><strong>5 NCPT</strong></div>
             <div><small>Network fee</small><strong>23,818</strong><small>stroops</small></div>
             <div><small>Local delivery</small><strong>1 credit</strong></div>
           </div>
         </div>
         <div class="product-caption reveal">
-          <p>Run the offline proof and payment workflow, inspect the recorded Testnet receipt and see why a different resource or repeated request cannot receive another credit.</p>
+          <p><a href="/full-orbit#receipt">Inspect the recorded payment and credit</a> or run the offline checks to see how the service blocks a repeat request.</p>
           <div class="product-actions">
-            <a class="button button-primary button-compact" href="full-orbit.html"><i class="bi bi-play-circle" aria-hidden="true"></i><span>Run Full Orbit</span></a>
-            <a class="button button-secondary button-compact" href="stellar-cli.html"><i class="bi bi-terminal" aria-hidden="true"></i><span>Developer CLI</span></a>
+            <a class="button button-primary button-compact" href="/full-orbit"><i class="bi bi-play-circle" aria-hidden="true"></i><span>Run Full Orbit</span></a>
+            <a class="button button-secondary button-compact" href="/stellar-cli"><i class="bi bi-terminal" aria-hidden="true"></i><span>Developer CLI</span></a>
           </div>
         </div>
       </div>
@@ -971,9 +978,9 @@
     <section class="section">
       <div class="shell architecture">
         <div class="section-head reveal">
-          <h2 class="section-title">Private where it matters. Public where it must verify.</h2>
+          <h2 class="section-title">How a private policy can be verified</h2>
           <p class="section-copy">The policy stays private. The proof publishes only the bindings needed to verify the evaluator and its decision.</p>
-          <div class="arch-note">payment != proof != approval != execution</div>
+          <div class="arch-note">Proof and authorization are separate checks.</div>
         </div>
 
         <div class="arch-rail reveal">
@@ -989,15 +996,15 @@
     <section class="section" id="interfaces">
       <div class="shell">
         <div class="section-head reveal">
-          <h2 class="section-title">Use NeuroChain where automation already lives.</h2>
-          <p class="section-copy">The same deterministic guardrails and private-policy ZK verification across every supported surface.</p>
+          <h2 class="section-title">Developer interfaces</h2>
+          <p class="section-copy">Inspect typed plans and policy decisions from a terminal, an agent or an application.</p>
         </div>
 
         <div class="surface-grid reveal">
           <article class="surface-item">
             <h3>CLI and REPL</h3>
-            <p>Inspect plans, guardrails, ZK status, and Stellar verification from one live developer surface.</p>
-            <a class="surface-link" href="stellar-cli.html">Open Stellar CLI <i class="bi bi-arrow-up-right"></i></a>
+            <p>Inspect a plan and try Stellar Testnet commands in an interactive terminal.</p>
+            <a class="surface-link" href="/stellar-cli">Developer CLI <i class="bi bi-arrow-up-right"></i></a>
           </article>
           <article class="surface-item">
             <h3>MCP and Skills</h3>
@@ -1010,8 +1017,8 @@
             <a class="surface-link" href="help.html">Read integration docs <i class="bi bi-arrow-right"></i></a>
           </article>
           <article class="surface-item">
-            <h3>x402 access</h3>
-            <p>Paid access can sit in front of the service, but payment never bypasses policy or grants submit authority.</p>
+            <h3>x402 exact &amp; Bazaar</h3>
+            <p>A confirmed payment unlocks the linked service request once. In Full Orbit, the local service records one credit.</p>
             <a class="surface-link" href="roadmap.html">See the roadmap <i class="bi bi-signpost-2"></i></a>
           </article>
         </div>
@@ -1020,10 +1027,10 @@
 
     <section class="boundary">
       <div class="shell boundary-inner reveal">
-        <h2>A valid proof is <span>not permission</span> to execute.</h2>
+        <h2>The owner authorizes <span>one transfer.</span></h2>
         <div class="boundary-aside">
-          <strong>No-surprise-submit boundary</strong>
-          <p>Verification confirms evidence. Approval and execution remain separate, explicit operations.</p>
+          <strong>One-time owner authorization</strong>
+          <p>The proof confirms a policy decision. A separate approval specifies who gets paid, how much and in which asset.</p>
         </div>
       </div>
     </section>
@@ -1031,10 +1038,10 @@
     <section class="cta">
       <div class="shell cta-inner reveal">
         <div>
-          <h2>Run the guardrail flow yourself.</h2>
+          <h2>Try Full Orbit.</h2>
         </div>
         <div class="cta-actions">
-          <a class="button button-primary" href="full-orbit.html"><i class="bi bi-play-circle"></i> Run Full Orbit</a>
+          <a class="button button-primary" href="/full-orbit"><i class="bi bi-play-circle"></i> Run Full Orbit</a>
           <a class="button button-secondary" href="https://github.com/stellarzerolab/Neurochain-DSL-Stellar" target="_blank" rel="noopener"><i class="bi bi-github"></i> Explore the code</a>
         </div>
       </div>

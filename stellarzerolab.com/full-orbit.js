@@ -26,7 +26,10 @@ function resetResults() {
     outcome.textContent = 'Awaiting run';
   }
   byId('agent-answer').hidden = true;
+  byId('answer-text').textContent = '';
+  byId('order-id').textContent = '';
   byId('evidence').hidden = true;
+  byId('evidence').open = false;
   byId('evidence-record').replaceChildren();
   byId('checks-status').textContent = 'Verification in progress';
 }
@@ -54,8 +57,11 @@ function addEvidence(label, value) {
 }
 
 function requireResult(result) {
-  const c = result.chain;
-  if (!c || !result.model || !result.receipt ||
+  const c = result?.chain;
+  if (!c || !result.model?.plan || !result.receipt || !result.runId ||
+      !Array.isArray(c.agent?.discoveredResources) || !c.agent.discoveredResources.length ||
+      !c.localCredit?.requestId ||
+      !c.actionPlanHash || !c.proofPlanHash || !c.policyCommitment || !c.callDigest || !c.paymentRequestDigest ||
       !/^[0-9a-f]{40}$/.test(result.commit) ||
       result.model.label !== 'ContractInvoke' || !Number.isFinite(result.model.confidence) ||
       c.agent?.searchCode !== 'search_completed' || c.agent?.unpaidCode !== 'payment_required' ||
@@ -77,8 +83,8 @@ function requireResult(result) {
 function renderResult(result) {
   const c = requireResult(result);
   const confidence = (result.model.confidence * 100).toFixed(2);
-  passedStep('model', `ContractInvoke at ${confidence}% · real ONNX plan matches the scripted call`);
-  passedStep('discovery', `${c.agent.discoveredResources.length} services found · exact call bound`);
+  passedStep('model', `ContractInvoke · ${confidence}% confidence · purchase matched`);
+  passedStep('discovery', `Services found · ${c.agent.discoveredResources.length} · order matched`);
   passedStep('policy', `Approved · policy version ${c.policyVersion}`);
   passedStep('proof', 'Groth16 verified by Soroban SDK · authorization used once');
   passedStep('payment', 'Exact verifier accepted the authorized transfer');
@@ -94,9 +100,11 @@ function renderResult(result) {
   byId('agent-answer').hidden = false;
   byId('answer-text').textContent = 'One service credit received.';
   byId('order-id').textContent = c.localCredit.requestId;
-  byId('release-label').textContent = `Verified release ${result.commit.slice(0, 7)}`;
+  byId('release-label').textContent = `Offline runner · ${result.commit.slice(0, 7)}`;
   addEvidence('Run ID', result.runId);
   addEvidence('Source commit', result.commit);
+  addEvidence('Elapsed time', `${result.elapsedMs} ms`);
+  addEvidence('Model confidence', `${confidence}%`);
   addEvidence('Model plan', JSON.stringify(result.model.plan));
   addEvidence('ActionPlan hash', c.actionPlanHash);
   addEvidence('Proof plan hash', c.proofPlanHash);
@@ -104,10 +112,11 @@ function renderResult(result) {
   addEvidence('Exact paid call digest', c.callDigest);
   addEvidence('Payment request digest', c.paymentRequestDigest);
   addEvidence('Local service credit', JSON.stringify(c.localCredit));
+  addEvidence('Access grants / deliveries', `${c.grants} / ${c.deliveries}`);
   addEvidence('Network calls in the offline workflow', String(c.networkCalls));
   addEvidence('Verified historical Testnet receipt', result.receipt.hash);
   byId('evidence').hidden = false;
-  setState('passed', 'Verification passed · 0 network calls');
+  setState('passed', `Verified · ${c.networkCalls} external calls by the agent`);
   byId('elapsed').textContent = `${(result.elapsedMs / 1000).toFixed(1)} s`;
 }
 
@@ -116,7 +125,7 @@ async function checkStatus() {
     const response = await fetch('/api/full-orbit/status', { cache: 'no-store' });
     const result = await response.json();
     if (!response.ok || result.mode !== 'isolated-offline' || !/^[0-9a-f]{40}$/.test(result.commit)) throw new Error();
-    byId('release-label').textContent = `Release ${result.commit.slice(0, 7)} · offline runner ready`;
+    byId('release-label').textContent = `Offline runner · ${result.commit.slice(0, 7)}`;
   } catch {
     byId('release-label').textContent = 'Offline runner unavailable. You can retry.';
   }
@@ -125,11 +134,12 @@ async function checkStatus() {
 button.addEventListener('click', async () => {
   button.disabled = true;
   button.classList.add('running');
-  byId('run-label').textContent = 'Running actual verification…';
+  byId('run-label').textContent = 'Verifying purchase…';
   byId('pipeline-state').textContent = 'Running';
   resetResults();
   setState('running', 'Executing on server');
   const started = performance.now();
+  byId('elapsed').textContent = '0.0 s';
   const clock = setInterval(() => {
     byId('elapsed').textContent = `${((performance.now() - started) / 1000).toFixed(1)} s`;
   }, 250);
@@ -155,7 +165,7 @@ button.addEventListener('click', async () => {
     clearTimeout(timeout);
     button.disabled = false;
     button.classList.remove('running');
-    byId('run-label').textContent = 'Run the offline demo';
+    byId('run-label').textContent = 'Run offline demo';
   }
 });
 
