@@ -17,9 +17,9 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/vendor/bootstrap-icons/1.11.3/font/bootstrap-icons.css">
   <link rel="stylesheet" href="/site-theme.css">
-  <link rel="stylesheet" href="/full-orbit.css">
+  <link rel="stylesheet" href="/full-orbit.css?v=20261220-2">
   <script src="/site-menu.js" defer></script>
-  <script src="/full-orbit.js" defer></script>
+  <script src="/full-orbit.js?v=20261220-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#demo">Skip to demo</a>
@@ -91,7 +91,6 @@
       <div class="wrap">
         <img src="/full-orbit.webp" alt="" width="1942" height="809" fetchpriority="high">
         <div class="intro-copy">
-          <p class="eyebrow">Stellar Hacks 2026 <span> / </span> NeuroChain DSL</p>
           <h1 id="orbit-title">Full <span>Orbit</span></h1>
           <p class="promise"><span>One approval.</span> <span>One payment.</span> <span>One service credit.</span></p>
           <p class="lede">Can an agent buy a service within the exact limits its owner approved? Run the checks, then see what happens if the order changes.</p>
@@ -104,7 +103,6 @@
         <div class="request-panel">
           <div class="panel-top">
             <h2><i class="bi bi-chat-left-text" aria-hidden="true"></i> Purchase request</h2>
-            <span class="mode">Scripted agent</span>
           </div>
           <blockquote>“Buy one service credit from Alice for up to 5 test tokens.”</blockquote>
           <dl class="order-summary">
@@ -115,10 +113,10 @@
           <button id="run-demo" class="run-button" type="button" aria-describedby="run-hint">
             <i class="bi bi-play-fill" aria-hidden="true"></i><span id="run-label">Run offline demo</span>
           </button>
-          <p id="run-hint">The server runs the checks offline with simulated settlement. No wallet or new payment is needed.</p>
-          <div id="run-state" class="run-state" role="status" aria-live="polite">
+          <p id="run-hint">This scripted purchase runs offline with simulated settlement. No wallet or new payment is needed.</p>
+          <div id="run-state" class="run-state" role="status" aria-live="polite" hidden>
             <span class="state-light" aria-hidden="true"></span>
-            <span id="state-text">Awaiting your run</span>
+            <span id="state-text"></span>
             <span id="elapsed" aria-hidden="true"></span>
           </div>
           <div id="agent-answer" role="status" hidden>
@@ -160,14 +158,14 @@
         </div>
       </section>
       <div class="demo-foot">
-        <span id="release-label">Checking demo service…</span>
+        <span id="runner-warning" role="status" hidden>Offline runner unavailable. You can retry.</span>
         <a href="#verify">Verify it yourself <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
       </div>
 
       <section class="results" aria-labelledby="outcomes-title">
         <div class="section-head">
           <h2 id="outcomes-title">Which requests get a credit?</h2>
-          <span id="checks-status">Run the demo to verify</span>
+          <span id="checks-status" hidden></span>
         </div>
         <div class="outcomes">
           <article class="outcome">

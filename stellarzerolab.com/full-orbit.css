@@ -38,7 +38,6 @@ main { padding-top: var(--nc-nav-h); }
   text-transform: uppercase;
   letter-spacing: .1em !important;
 }
-.eyebrow span { color: #647d8b; padding-inline: 5px; }
 h1 {
   font-size: clamp(64px, 7.3vw, 104px);
   font-weight: 650;
@@ -73,7 +72,7 @@ h1 span { color: var(--nc-cyan); letter-spacing: inherit !important; }
 }
 .panel-top h2 { display: flex; align-items: center; gap: 11px; font-size: 21px; }
 .panel-top i { color: var(--nc-cyan); font-size: 19px; }
-.mode, #pipeline-state, #checks-status, .demo-foot {
+#pipeline-state, #checks-status, .demo-foot {
   font: 13px/1.45 var(--mono);
   color: var(--secondary);
 }
@@ -174,7 +173,8 @@ dd { font-weight: 600; font-size: 16px; }
 .passed .indicator::before { content: "\f26e"; font-size: 22px; }
 .pipeline p { margin-top: 3px; overflow-wrap: anywhere; }
 .demo-foot { margin: 15px 0 0; }
-.demo-foot a { color: var(--nc-cyan); }
+.demo-foot a { margin-left: auto; color: var(--nc-cyan); }
+#runner-warning { color: var(--nc-coral); }
 .demo-foot a:hover, .record:hover .record-action, footer a:hover { text-decoration: underline; }
 .results { margin-block: 68px; }
 .section-head { margin-bottom: 23px; }
@@ -253,15 +253,13 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 36px; font-size: 14p
   .intro-copy { max-width: 100%; padding: 28px 0; }
   .intro img { width: min(104%, 410px); right: -28%; top: 4px; transform: none; }
   .eyebrow { font-size: 10px; }
-  .intro .eyebrow { max-width: 136px; }
-  .intro .eyebrow span { display: none; }
   h1 { font-size: clamp(41px, 11vw, 62px); margin: 8px 0 24px; }
   .promise { font-size: clamp(17px, 4.7vw, 22px); max-width: 85%; }
   .lede { font-size: 14px; }
   .request-panel, .verification-panel { padding: 20px; }
   .panel-top h2 { font-size: 18px; gap: 8px; }
   .panel-top i { font-size: 16px; }
-  .mode, #pipeline-state, #checks-status, .demo-foot { font-size: 12px; }
+  #pipeline-state, #checks-status, .demo-foot { font-size: 12px; }
   blockquote { font-size: 23px; margin: 20px 0; }
   .order-summary { display: flex; flex-wrap: wrap; justify-content: space-between; padding-block: 12px; }
   dt { font-size: 12px; }

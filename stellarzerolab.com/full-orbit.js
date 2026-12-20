@@ -12,6 +12,7 @@ const descriptions = Object.fromEntries(steps.map(step => {
 const expectedReceipt = 'ea89bf7901e456ba77a064e966d8d81369cc15ef7d8fe15e5f4c772f7a219792';
 
 function setState(kind, text) {
+  state.hidden = false;
   state.className = 'run-state' + (kind ? ' ' + kind : '');
   byId('state-text').textContent = text;
 }
@@ -31,6 +32,7 @@ function resetResults() {
   byId('evidence').hidden = true;
   byId('evidence').open = false;
   byId('evidence-record').replaceChildren();
+  byId('checks-status').hidden = false;
   byId('checks-status').textContent = 'Verification in progress';
 }
 
@@ -100,7 +102,6 @@ function renderResult(result) {
   byId('agent-answer').hidden = false;
   byId('answer-text').textContent = 'One service credit received.';
   byId('order-id').textContent = c.localCredit.requestId;
-  byId('release-label').textContent = `Offline runner · ${result.commit.slice(0, 7)}`;
   addEvidence('Run ID', result.runId);
   addEvidence('Source commit', result.commit);
   addEvidence('Elapsed time', `${result.elapsedMs} ms`);
@@ -125,13 +126,13 @@ async function checkStatus() {
     const response = await fetch('/api/full-orbit/status', { cache: 'no-store' });
     const result = await response.json();
     if (!response.ok || result.mode !== 'isolated-offline' || !/^[0-9a-f]{40}$/.test(result.commit)) throw new Error();
-    byId('release-label').textContent = `Offline runner · ${result.commit.slice(0, 7)}`;
   } catch {
-    byId('release-label').textContent = 'Offline runner unavailable. You can retry.';
+    if (state.hidden) byId('runner-warning').hidden = false;
   }
 }
 
 button.addEventListener('click', async () => {
+  byId('runner-warning').hidden = true;
   button.disabled = true;
   button.classList.add('running');
   byId('run-label').textContent = 'Verifying purchase…';
