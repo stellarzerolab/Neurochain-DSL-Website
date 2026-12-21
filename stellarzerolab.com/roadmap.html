@@ -813,7 +813,7 @@
             <h1><span class="accent">Roadmap</span></h1>
             <p class="lead">
               NeuroChain DSL for Stellar now connects a private-policy proof to a one-time payment and one Bazaar service credit.
-              Explore the Testnet records or try the offline demo.
+              Explore the Testnet records or run your own Testnet purchase.
             </p>
             <a class="roadmap-action roadmap-action-primary" href="/full-orbit"><i class="bi bi-play-circle" aria-hidden="true"></i> Run Full Orbit</a>
           </div>
@@ -827,7 +827,7 @@
               <li><a href="#policy">Typed ActionPlans &amp; deterministic policy<small class="now">Shipped</small></a></li>
               <li><a href="#authorization">Private-policy ZK &amp; one-time authorization<small class="now">Testnet verified</small></a></li>
               <li><a href="#delivery">x402 exact &amp; Bazaar service delivery<small class="now">Testnet payment · local credit</small></a></li>
-              <li><a href="#browser-demo">Full Orbit browser demo<small class="now">Public · offline verified</small></a></li>
+              <li><a href="#browser-demo">Full Orbit browser demo<small class="now">Public · live Testnet</small></a></li>
               <li><a href="#usability">External usability &amp; hackathon submission<small class="next">In progress</small></a></li>
               <li><a href="#production">Production readiness<small class="later">Planned</small></a></li>
               <li><a href="#post-quantum">Post-quantum readiness<small class="later">Research / prototype</small></a></li>
@@ -881,11 +881,11 @@
         </li>
         <li id="browser-demo" class="timeline-item now reveal">
           <div class="timeline-meta">
-            <span class="timeline-badge"><i class="bi bi-check2-circle" aria-hidden="true"></i> Public · offline verified</span>
+            <span class="timeline-badge"><i class="bi bi-check2-circle" aria-hidden="true"></i> Public · live Testnet</span>
           </div>
           <h3>Full Orbit browser demo</h3>
           <ul class="timeline-list">
-            <li><i class="bi bi-check2" aria-hidden="true"></i><span>The public demo went live on 20 Dec 2026. A scripted agent requests a service. The server checks its plan, policy, Groth16 proof, one-time authorization and x402 exact transfer in an isolated offline session.</span></li>
+            <li><i class="bi bi-check2" aria-hidden="true"></i><span>The public demo checks a scripted agent's plan, policy, Groth16 proof and one-time authorization. Each successful run settles its own x402 exact payment on Stellar Testnet and delivers one local credit to the matching order.</span></li>
             <li><i class="bi bi-check2" aria-hidden="true"></i><span>The demo simulates settlement, delivers one local credit and checks the earlier Testnet receipt. Each run also checks the changed amount, recipient, pending payment, wrong resource and repeat requests.</span></li>
             <li><i class="bi bi-link-45deg" aria-hidden="true"></i><span><a href="/full-orbit">Run Full Orbit</a> · <a href="https://github.com/stellarzerolab/Neurochain-DSL-Stellar/tree/main/hackathons/stellar-full-orbit">Reproduce the demo locally</a></span></li>
           </ul>

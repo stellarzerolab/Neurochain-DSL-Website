@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080b0e">
   <title>Full Orbit · NeuroChain DSL for Stellar</title>
-  <meta name="description" content="Run a scripted agent purchase with a private-policy proof, one-time authorization and simulated x402 settlement. Inspect the recorded Stellar Testnet payment.">
+  <meta name="description" content="Run an agent purchase on Stellar Testnet with a private-policy proof, one-time authorization and x402 settlement. Inspect your transaction and Bazaar service credit.">
   <link rel="canonical" href="https://stellarzerolab.com/full-orbit">
   <meta property="og:url" content="https://stellarzerolab.com/full-orbit">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Full Orbit · NeuroChain DSL for Stellar">
-  <meta property="og:description" content="Run the offline demo and see which Bazaar order receives one service credit.">
+  <meta property="og:description" content="Run a live Stellar Testnet purchase and verify the resulting transaction and service credit.">
   <meta property="og:image" content="https://stellarzerolab.com/full-orbit.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/vendor/bootstrap-icons/1.11.3/font/bootstrap-icons.css">
   <link rel="stylesheet" href="/site-theme.css">
-  <link rel="stylesheet" href="/full-orbit.css?v=20261220-2">
+  <link rel="stylesheet" href="/full-orbit.css?v=20261221-live">
   <script src="/site-menu.js" defer></script>
-  <script src="/full-orbit.js?v=20261220-2" defer></script>
+  <script src="/full-orbit.js?v=20261221-live" defer></script>
 </head>
 <body>
   <a class="skip" href="#demo">Skip to demo</a>
@@ -111,9 +111,9 @@
             <div><dt>Service</dt><dd>1 credit</dd></div>
           </dl>
           <button id="run-demo" class="run-button" type="button" aria-describedby="run-hint">
-            <i class="bi bi-play-fill" aria-hidden="true"></i><span id="run-label">Run offline demo</span>
+            <i class="bi bi-play-fill" aria-hidden="true"></i><span id="run-label">Run Testnet demo</span>
           </button>
-          <p id="run-hint">This scripted purchase runs offline with simulated settlement. No wallet or new payment is needed.</p>
+          <p id="run-hint">This scripted purchase settles 5 NCPT on Stellar Testnet using prepared one-time authorization and test funds. Each successful run receives a new transaction and one credit.</p>
           <div id="run-state" class="run-state" role="status" aria-live="polite" hidden>
             <span class="state-light" aria-hidden="true"></span>
             <span id="state-text"></span>
@@ -123,6 +123,7 @@
             <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
             <div><strong id="answer-text"></strong><code id="order-id"></code></div>
           </div>
+          <a id="pending-receipt" class="pending-receipt" target="_blank" rel="noopener noreferrer" hidden>Inspect this run's payment status <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
         </div>
         <div class="verification-panel">
           <div class="panel-top">
@@ -152,13 +153,13 @@
             </li>
             <li data-step="delivery">
               <i class="indicator bi bi-box-seam" aria-hidden="true"></i>
-              <div><h3>Bazaar service delivery</h3><p id="step-delivery">Credit only the order linked to the simulated settlement.</p></div>
+              <div><h3>Bazaar service delivery</h3><p id="step-delivery">Credit only the order linked to the confirmed settlement.</p></div>
             </li>
           </ol>
         </div>
       </section>
       <div class="demo-foot">
-        <span id="runner-warning" role="status" hidden>Offline runner unavailable. You can retry.</span>
+        <span id="runner-warning" role="status" hidden>Testnet runner unavailable. You can retry later.</span>
         <a href="#verify">Verify it yourself <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
       </div>
 
@@ -189,7 +190,7 @@
             <span data-outcome="correct" class="outcome-result">Awaiting run</span>
           </article>
           <article class="outcome">
-            <h3>Concurrent or repeat call</h3><p>The agent tries to collect the same credit twice.</p>
+            <h3>Repeat call</h3><p>The agent tries to collect the same credit twice.</p>
             <span data-outcome="replay" class="outcome-result">Awaiting run</span>
           </article>
         </div>
@@ -201,30 +202,43 @@
           <details class="evidence" id="evidence" hidden>
             <summary class="record">
               <i class="bi bi-braces" aria-hidden="true"></i>
-              <span><strong>Your offline run</strong>Inspect the plan hashes, policy commitment and local credit from this simulated purchase.</span>
+              <span><strong>Your Testnet run</strong>Inspect the plan hashes, policy commitment and matching credit from this purchase.</span>
               <span class="record-action">Inspect run evidence <i class="bi bi-chevron-down" aria-hidden="true"></i></span>
             </summary>
             <dl id="evidence-record"></dl>
           </details>
           <a class="record run-invite" href="#run-demo">
             <i class="bi bi-braces" aria-hidden="true"></i>
-            <span><strong>Your offline run</strong>Run the demo to inspect the plan hashes, policy commitment and local credit.</span>
+            <span><strong>Your Testnet run</strong>Run the demo to get your own transaction and credit receipt.</span>
             <span class="record-action">Go to demo <i class="bi bi-arrow-up" aria-hidden="true"></i></span>
           </a>
-          <div id="receipt">
-            <p class="eyebrow">Recorded purchase · 19 Dec 2026</p>
-            <a class="record" href="https://stellar.expert/explorer/testnet/tx/ea89bf7901e456ba77a064e966d8d81369cc15ef7d8fe15e5f4c772f7a219792" target="_blank" rel="noopener noreferrer">
+          <div id="current-receipt" hidden>
+            <p class="eyebrow">Your confirmed purchase</p>
+            <a class="record" id="live-explorer" target="_blank" rel="noopener noreferrer">
               <i class="bi bi-receipt" aria-hidden="true"></i>
-              <span><strong>Stellar Testnet payment</strong>Alice received 5 NCPT via x402. Ledger 6,334,061 · Fee 23,818 stroops</span>
+              <span><strong>Stellar Testnet payment</strong><span id="live-payment-details"></span></span>
               <span class="record-action">Verify on Stellar.Expert <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
             </a>
-            <a class="record" href="https://github.com/stellarzerolab/Neurochain-DSL-Stellar/blob/main/hackathons/stellar-full-orbit/testnet-credit-receipt.json" target="_blank" rel="noopener noreferrer">
+            <a class="record" id="live-credit" target="_blank" rel="noopener noreferrer">
               <i class="bi bi-box-seam" aria-hidden="true"></i>
-              <span><strong>Bazaar service credit</strong>The local service issued one credit for order <code>full-orbit-ncpt-credit-20261219-01</code>.</span>
+              <span><strong>Bazaar service credit</strong><span id="live-credit-details"></span></span>
+              <span class="record-action">Inspect this order's credit <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+          <div id="receipt">
+            <p class="eyebrow">Earlier verified pilot · 21 Dec 2026</p>
+            <a class="record" href="https://stellar.expert/explorer/testnet/tx/509e3731d134f6750d4e15ae17cacd3a4fb54d1014433a242eaa2aba6f2a8fe3" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-receipt" aria-hidden="true"></i>
+              <span><strong>Stellar Testnet payment</strong>Alice received 5 NCPT via x402. Ledger 6,362,485 · Fee 73,905 stroops</span>
+              <span class="record-action">Verify on Stellar.Expert <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+            </a>
+            <a class="record" href="https://github.com/stellarzerolab/Neurochain-DSL-Stellar/blob/main/hackathons/stellar-full-orbit/testnet-live-run-pilot-receipt.json" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-box-seam" aria-hidden="true"></i>
+              <span><strong>Bazaar service credit</strong>The local service issued one credit for the pilot's unique order.</span>
               <span class="record-action">Inspect credit on GitHub <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
             </a>
           </div>
-          <p class="match-hint">To link the payment to the credit, compare the transaction hash on Stellar.Expert with <code>delivery.access.transactionHash</code> in the credit record.</p>
+          <p class="match-hint">Compare the transaction hash and ledger in the Stellar.Expert link and the matching credit receipt.</p>
         </div>
       </section>
     </div>

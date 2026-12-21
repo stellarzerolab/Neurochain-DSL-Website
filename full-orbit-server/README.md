@@ -1,4 +1,43 @@
-# Full Orbit web runner
+# Full Orbit web runners
+
+## Live Testnet
+
+The public purchase button uses `live-server.mjs` with the same tested
+product checkout, prebuilt Rust CLI and Bazaar example, and frozen Node
+dependencies. Each successful request settles one five-NCPT Testnet
+transfer through the pinned x402 exact facilitator and delivers one
+credit to its unique order. A prepared, unique Groth16 proof and owner
+approval bind each payer to the token, recipient, amount and network.
+
+In addition to `NC_FULL_ORBIT_RELEASE_DIR`, `NC_FULL_ORBIT_COMMIT` and
+`NC_FULL_ORBIT_MODEL`, provide absolute paths for
+`NC_FULL_ORBIT_CLI`, `NC_FULL_ORBIT_BAZAAR_BIN`,
+`NC_FULL_ORBIT_POOL`, `NC_FULL_ORBIT_LIVE_JOURNAL` and
+`NC_FULL_ORBIT_LIVE_SOCKET`. Set `NC_FULL_ORBIT_LIVE_FEE_CAP` to the
+operator-approved maximum total transfer fee in stroops.
+
+The operator-owned manifest contains schemaVersion 1, network
+`stellar:testnet`, maximumFee, and slots with payer, payerSalt,
+validUntil, and each payer's public proof. Replace the manifest atomically
+to add new prepared payers. Never place private witnesses, owner credentials
+or wallet secrets in the manifest. The service uses a fresh in-memory
+Testnet fee sponsor funded through Friendbot. It has no owner key.
+Keep the SQLite journal across service restarts to preserve claimed payers,
+the submitted hash, and credit delivery. A recorded uncertain hash can be
+reconciled through the receipt endpoint without signing or resubmitting.
+
+Run the live service as an unprivileged user with a restricted filesystem
+and its own Unix socket. It needs Testnet network access. Route
+`/api/full-orbit/live/` to that socket before the existing offline route.
+The only write route accepts a bodyless, same-origin POST at
+`/api/full-orbit/live/run`. The response contains a run ID. The browser
+polls `/api/full-orbit/live/receipt/<run-id>` and the response exposes
+confirmed evidence or the current pending status. GET
+`/api/full-orbit/live/status` reports availability. The live runner
+serializes payments and applies a short global cooldown. Available payers
+can be replenished by the operator without a site redeploy.
+
+## Offline reproduction
 
 The website's `/full-orbit` page uses a fixed, server-side offline run of
 the public NeuroChain DSL Stellar Full Orbit demo. The worker first checks

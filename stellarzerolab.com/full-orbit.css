@@ -217,9 +217,11 @@ dd { font-weight: 600; font-size: 16px; }
 .evidence dl div { display: flex; align-items: baseline; gap: 18px; padding: 10px 0; border-top: 1px solid var(--rule); }
 .evidence dt { flex: 0 0 24%; }
 .evidence dd { overflow-wrap: anywhere; font: 13px/1.5 var(--mono); }
-#receipt, .match-hint { border-top: 1px solid #2a3c48; }
-#receipt .eyebrow { margin: 22px var(--inset) -6px; }
-#receipt .record + .record { padding-top: 0; }
+#receipt, #current-receipt, .match-hint { border-top: 1px solid #2a3c48; }
+:is(#receipt, #current-receipt) .eyebrow { margin: 22px var(--inset) -6px; }
+:is(#receipt, #current-receipt) .record + .record { padding-top: 0; }
+#live-credit-details, #live-payment-details { overflow-wrap: anywhere; }
+.pending-receipt { display: inline-block; margin-top: 10px; color: var(--nc-cyan); font-size: 13px; }
 .match-hint { padding: 16px var(--inset); }
 footer { border-top: 1px solid var(--rule); padding: 24px 0 36px; font-size: 14px; }
 
